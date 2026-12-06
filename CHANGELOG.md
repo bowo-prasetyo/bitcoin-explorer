@@ -9,6 +9,9 @@ against the live data providers.
 
 ### Added
 
+- **A link to Instruments** in the footer: the page that lists all of
+  Bowo Prasetyo's apps, with a small dial (Instruments' mark) in the
+  link colour. A plain link, with no tracking parameters.
 - **Full header chain (opt-in).** A card on the home page downloads
   every block header of each finished difficulty period from Assay's own
   site (~78 MB once, then ~160 KB every two weeks), checks each one

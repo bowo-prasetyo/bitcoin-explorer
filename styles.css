@@ -807,6 +807,16 @@ footer {
   font-size: 0.9em;
 }
 
+footer .instruments {
+  white-space: nowrap;
+}
+
+.instruments-mark {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.3em;
+}
+
 /* ---------- utilities ---------- */
 
 .visually-hidden {
