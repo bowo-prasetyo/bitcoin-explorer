@@ -79,6 +79,12 @@ module.exports = async function ({ chromium, BASE, check }) {
   check('light device: light title bar', s.themeColor === '#ffffff', s.themeColor);
   check('light device: chart drawn in the light palette', s.bar === '#0a6fb5' && s.tick === '#4a5159', `${s.bar} ${s.tick}`);
   check('light device: footer shows "System" chosen, nothing stored', s.choice === 'system' && s.stored === null, `${s.choice} ${s.stored}`);
+  // The footer's link to Instruments, the page of all Bowo Prasetyo's apps: plain, its dial hidden from screen readers
+  const instruments = await page.evaluate(() => {
+    const a = document.querySelector('footer a.instruments');
+    return a && { text: a.textContent.trim(), href: a.getAttribute('href'), hidden: a.querySelector('svg')?.getAttribute('aria-hidden') };
+  });
+  check('footer links to Instruments, the page of all the apps', instruments?.text === 'Instruments, all apps by Bowo Prasetyo' && instruments.href === 'https://bowo-prasetyo.github.io/projects/' && instruments.hidden === 'true', JSON.stringify(instruments));
   await shot(page, '09-light-home.png', true);
 
   // ---- Choose Dark in the footer: instant, charts included

@@ -29,6 +29,9 @@ const LIVE_LABELS = {
 const REPO_URL = 'https://github.com/bowo-prasetyo/bitcoin-explorer';
 const HELP_URL = REPO_URL + '/blob/main/docs/user-guide.md';
 const VERIFICATION_URL = REPO_URL + '/blob/main/docs/verification.md';
+// Instruments, the page that lists all of Bowo Prasetyo's apps. A plain
+// link from the footer, with no tracking parameters.
+const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
 
 // Light or dark, as theme.js applied it, for the logo and the footer
 // control. theme.js always runs first (a plain script in <head>).
@@ -58,7 +61,8 @@ const App = {
       standalone: runningInstalled(),
       HELP_URL,
       VERIFICATION_URL,
-      REPO_URL
+      REPO_URL,
+      INSTRUMENTS_URL
     };
   },
   computed: {
@@ -111,6 +115,7 @@ const App = {
       <a :href="HELP_URL" target="_blank" rel="noopener">User guide</a>
       <a :href="VERIFICATION_URL" target="_blank" rel="noopener">What gets verified</a>
       <a :href="REPO_URL" target="_blank" rel="noopener">Source</a>
+      <a class="instruments" :href="INSTRUMENTS_URL" target="_blank" rel="noopener"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>Instruments, all apps by Bowo Prasetyo</a>
       <button v-if="canInstall" type="button" class="link-button" @click="installApp">Install app</button>
 
       <fieldset class="theme-choice">
